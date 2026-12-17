@@ -1,0 +1,11 @@
+{
+  "user_id": "00000000-0000-4000-8000-000000000000",
+  "email": null,
+  "mobile": { "mobile_number": "13800000000", "area_code": "+86" },
+  "oauth_profiles": [
+    {
+      "provider": "WECHAT",
+      "profile_json": "{\"provider\":\"WECHAT\",\"id\":\"demo-oauth-id\",\"name\":\"Demo User\",\"picture\":\"https://example.com/demo-avatar.png\",\"locale\":\"zh_CN\",\"email\":null}"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "ds-reader",
+  "version": "1.0.0",
+  "description": "DeepSeek 聊天记录阅读器 — 本地运行、零依赖，浏览 / 搜索 / 回顾全部导出的对话",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node server.mjs --build-only",
+    "serve": "node server.mjs",
+    "check": "node scripts/check-publish.mjs"
+  },
+  "license": "MIT"
+}

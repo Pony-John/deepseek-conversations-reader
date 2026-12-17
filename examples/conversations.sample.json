@@ -1,0 +1,157 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "title": "A simple chat",
+    "inserted_at": "2025-06-01T10:00:00.000000+08:00",
+    "updated_at": "2025-06-01T10:01:05.000000+08:00",
+    "mapping": {
+      "root": { "id": "root", "parent": null, "children": ["n1"], "message": null },
+      "n1": {
+        "id": "n1",
+        "parent": "root",
+        "children": ["n2"],
+        "message": {
+          "model": "deepseek-chat",
+          "inserted_at": "2025-06-01T10:00:00.120000+08:00",
+          "fragments": [
+            { "type": "REQUEST", "content": "What is the capital of France?" }
+          ]
+        }
+      },
+      "n2": {
+        "id": "n2",
+        "parent": "n1",
+        "children": [],
+        "message": {
+          "model": "deepseek-chat",
+          "inserted_at": "2025-06-01T10:00:00.120000+08:00",
+          "fragments": [
+            {
+              "type": "RESPONSE",
+              "content": "The capital of France is **Paris**.\n\n- It lies on the river Seine.\n- It is the largest city in France."
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "title": "Reasoning with web search",
+    "inserted_at": "2025-06-02T14:30:00.000000+08:00",
+    "updated_at": "2025-06-02T14:31:20.000000+08:00",
+    "mapping": {
+      "root": { "id": "root", "parent": null, "children": ["m1"], "message": null },
+      "m1": {
+        "id": "m1",
+        "parent": "root",
+        "children": ["m2"],
+        "message": {
+          "model": "deepseek-reasoner",
+          "inserted_at": "2025-06-02T14:30:02.000000+08:00",
+          "fragments": [
+            { "type": "REQUEST", "content": "Search how tall is Mount Fuji, then summarize it." }
+          ]
+        }
+      },
+      "m2": {
+        "id": "m2",
+        "parent": "m1",
+        "children": [],
+        "message": {
+          "model": "deepseek-reasoner",
+          "inserted_at": "2025-06-02T14:30:02.000000+08:00",
+          "fragments": [
+            {
+              "type": "THINK",
+              "content": "The user asks for the height of Mount Fuji and a short summary. I should search first, then give a concise answer with a citation."
+            },
+            {
+              "type": "SEARCH",
+              "results": [
+                { "url": "https://www.example.com/fuji-height", "title": "Mount Fuji — official height" },
+                { "url": "https://www.example.com/fuji-info", "title": "Mount Fuji factsheet" }
+              ]
+            },
+            {
+              "type": "RESPONSE",
+              "content": "Mount Fuji is **3,776 metres** tall. It is the highest mountain in Japan and an active stratovolcano."
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000003",
+    "title": "Upload + retry (synthetic demo)",
+    "inserted_at": "2025-06-03T09:15:00.000000+08:00",
+    "updated_at": "2025-06-03T09:17:40.000000+08:00",
+    "mapping": {
+      "root": { "id": "root", "parent": null, "children": ["p1"], "message": null },
+      "p1": {
+        "id": "p1",
+        "parent": "root",
+        "children": ["p2", "p3", "p4"],
+        "message": {
+          "model": "deepseek-reasoner",
+          "inserted_at": "2025-06-03T09:15:05.000000+08:00",
+          "fragments": [
+            {
+              "type": "FILE",
+              "files": [
+                { "file_id": "f-001", "file_name": "draft_report.pdf", "file_size": 204800 }
+              ]
+            },
+            { "type": "REQUEST", "content": "Summarize the attached draft report." }
+          ]
+        }
+      },
+      "p2": {
+        "id": "p2",
+        "parent": "p1",
+        "children": [],
+        "message": {
+          "model": "deepseek-reasoner",
+          "inserted_at": "2025-06-03T09:15:06.000000+08:00",
+          "fragments": [{ "type": "RESPONSE", "content": "服务器繁忙，请稍后再试。" }]
+        }
+      },
+      "p3": {
+        "id": "p3",
+        "parent": "p1",
+        "children": ["p5"],
+        "message": {
+          "model": "deepseek-reasoner",
+          "inserted_at": "2025-06-03T09:16:10.000000+08:00",
+          "fragments": [
+            { "type": "THINK", "content": "Reading the draft to produce a one-paragraph summary." },
+            { "type": "RESPONSE", "content": "The draft proposes a **two-phase plan**: phase one focuses on research, phase two on shipping." }
+          ]
+        }
+      },
+      "p5": {
+        "id": "p5",
+        "parent": "p3",
+        "children": [],
+        "message": {
+          "model": "deepseek-reasoner",
+          "inserted_at": "2025-06-03T09:17:40.000000+08:00",
+          "fragments": [
+            { "type": "REQUEST", "content": "Now write it as a 3-bullet executive summary." }
+          ]
+        }
+      },
+      "p4": {
+        "id": "p4",
+        "parent": "p1",
+        "children": [],
+        "message": {
+          "model": "deepseek-reasoner",
+          "inserted_at": "2025-06-03T09:16:45.000000+08:00",
+          "fragments": [{ "type": "RESPONSE", "content": "服务器繁忙，请稍后再试。" }]
+        }
+      }
+    }
+  }
+]
